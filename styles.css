@@ -1,0 +1,375 @@
+:root {
+  color-scheme: light;
+  --bg: #f4efe7;
+  --panel: rgba(255, 250, 244, 0.92);
+  --panel-strong: #fff9f1;
+  --border: rgba(92, 63, 43, 0.12);
+  --text: #1c1714;
+  --muted: #6f6357;
+  --accent: #d45f35;
+  --accent-strong: #ab3f1b;
+  --shadow: 0 18px 50px rgba(64, 35, 20, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 206, 146, 0.35), transparent 28%),
+    radial-gradient(circle at top right, rgba(215, 95, 53, 0.18), transparent 24%),
+    linear-gradient(180deg, #fbf6ef 0%, var(--bg) 100%);
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 0.95;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+.mode-toggle {
+  display: inline-flex;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--border);
+}
+
+.mode-button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mode-button.active {
+  background: var(--text);
+  color: #fff;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.85fr);
+  gap: 20px;
+}
+
+.player-panel,
+.script-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.player-panel {
+  padding: 20px;
+}
+
+.drop-zone {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 22px;
+  border: 1px dashed rgba(92, 63, 43, 0.2);
+  background: rgba(255, 255, 255, 0.58);
+  margin-bottom: 18px;
+}
+
+.drop-zone.drag-over {
+  border-color: var(--accent);
+  background: rgba(255, 235, 226, 0.9);
+}
+
+.drop-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.drop-subtitle {
+  color: var(--muted);
+}
+
+.file-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.file-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.file-picker.secondary {
+  background: #efe4d6;
+  color: var(--text);
+}
+
+.file-picker input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0f0a09;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.subtitle-overlay {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  max-width: min(90%, 900px);
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.68);
+  color: #fff;
+  text-align: center;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  pointer-events: none;
+}
+
+.subtitle-overlay.visible {
+  opacity: 1;
+}
+
+.control-bar,
+.status-bar,
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.control-bar {
+  margin-top: 16px;
+}
+
+.control-bar button,
+.speed-picker,
+.toggle {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-strong);
+  min-height: 44px;
+}
+
+.control-bar button {
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+.speed-picker,
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+
+.speed-picker select {
+  border: 0;
+  background: transparent;
+}
+
+.status-bar {
+  margin-top: 16px;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.script-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  min-height: 0;
+}
+
+.panel-header {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.panel-note {
+  max-width: 220px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.script-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.script-line,
+.empty-state {
+  border-radius: 18px;
+  border: 1px solid transparent;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.54);
+}
+
+.script-line {
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.script-line:hover {
+  transform: translateY(-1px);
+  border-color: rgba(212, 95, 53, 0.28);
+}
+
+.script-line.active {
+  background: rgba(212, 95, 53, 0.12);
+  border-color: rgba(212, 95, 53, 0.5);
+}
+
+.script-line.nearby {
+  background: rgba(255, 245, 236, 0.95);
+}
+
+.script-time {
+  display: block;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.script-text {
+  font-size: 1.02rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.watch-mode .script-panel {
+  opacity: 0.42;
+}
+
+body.watch-mode .script-panel {
+  opacity: 0.5;
+}
+
+body.watch-mode .panel-note::after {
+  content: " Switch to Practice Mode to use it.";
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-note {
+    max-width: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 16px;
+  }
+
+  .topbar,
+  .drop-zone,
+  .panel-header,
+  .status-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mode-toggle {
+    width: 100%;
+  }
+
+  .mode-button {
+    flex: 1;
+  }
+
+  .control-bar {
+    gap: 10px;
+  }
+
+  .control-bar button,
+  .speed-picker,
+  .toggle {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Shadowing MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Local Movie Practice</p>
+          <h1>Shadow Player</h1>
+        </div>
+        <div class="mode-toggle" role="tablist" aria-label="Playback mode">
+          <button id="watchModeButton" class="mode-button active" type="button">Watch Mode</button>
+          <button id="practiceModeButton" class="mode-button" type="button">Practice Mode</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="player-panel">
+          <div id="dropZone" class="drop-zone">
+            <div class="drop-copy">
+              <p class="drop-title">Drop your movie and subtitle files here</p>
+              <p class="drop-subtitle">Supports local video plus `.srt` or `.vtt` subtitles</p>
+            </div>
+            <div class="file-actions">
+              <label class="file-picker">
+                <span>Open Movie</span>
+                <input id="videoInput" type="file" accept="video/*" />
+              </label>
+              <label class="file-picker secondary">
+                <span>Open Subtitles</span>
+                <input id="subtitleInput" type="file" accept=".srt,.vtt,text/vtt" />
+              </label>
+            </div>
+          </div>
+
+          <div class="video-frame">
+            <video id="video" controls playsinline></video>
+            <div id="subtitleOverlay" class="subtitle-overlay"></div>
+          </div>
+
+          <div class="control-bar">
+            <button id="playPauseButton" type="button">Play</button>
+            <button id="replayLineButton" type="button">Replay Line</button>
+            <button id="prevLineButton" type="button">Prev Line</button>
+            <button id="nextLineButton" type="button">Next Line</button>
+            <label class="speed-picker">
+              <span>Speed</span>
+              <select id="speedSelect">
+                <option value="0.75">0.75x</option>
+                <option value="0.85">0.85x</option>
+                <option value="1" selected>1.0x</option>
+              </select>
+            </label>
+            <label class="toggle">
+              <input id="overlayToggle" type="checkbox" checked />
+              <span>Subtitle Overlay</span>
+            </label>
+          </div>
+
+          <div class="status-bar">
+            <span id="movieStatus">No movie loaded</span>
+            <span id="subtitleStatus">No subtitles loaded</span>
+          </div>
+        </section>
+
+        <aside id="scriptPanel" class="script-panel practice-mode">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Script</p>
+              <h2>Shadowing Panel</h2>
+            </div>
+            <p class="panel-note">Current line stays centered while the movie keeps playing.</p>
+          </div>
+          <div id="scriptList" class="script-list" aria-live="polite">
+            <div class="empty-state">
+              <p>Load subtitles to view the synced script.</p>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
