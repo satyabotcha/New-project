@@ -1,14 +1,19 @@
 :root {
   color-scheme: light;
-  --bg: #f4efe7;
-  --panel: rgba(255, 250, 244, 0.92);
-  --panel-strong: #fff9f1;
-  --border: rgba(92, 63, 43, 0.12);
-  --text: #1c1714;
-  --muted: #6f6357;
-  --accent: #d45f35;
-  --accent-strong: #ab3f1b;
-  --shadow: 0 18px 50px rgba(64, 35, 20, 0.12);
+  --sky-top: #63c7ff;
+  --sky-mid: #94e1ff;
+  --sky-bottom: #dff8ff;
+  --sun: #ffd45e;
+  --orange: #ff7a45;
+  --pink: #ff4f87;
+  --mint: #bbf3d7;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-strong: rgba(255, 255, 255, 0.9);
+  --border: rgba(23, 52, 82, 0.14);
+  --text: #18324d;
+  --muted: #5f7288;
+  --accent: var(--orange);
+  --shadow: 0 26px 70px rgba(29, 71, 117, 0.18);
 }
 
 * {
@@ -18,12 +23,16 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at top left, rgba(255, 206, 146, 0.35), transparent 28%),
-    radial-gradient(circle at top right, rgba(215, 95, 53, 0.18), transparent 24%),
-    linear-gradient(180deg, #fbf6ef 0%, var(--bg) 100%);
+    radial-gradient(circle at 10% 14%, rgba(255, 212, 94, 0.92) 0 7%, transparent 8%),
+    radial-gradient(circle at 10% 14%, rgba(255, 212, 94, 0.34) 0 15%, transparent 16%),
+    radial-gradient(circle at 78% 12%, rgba(255, 255, 255, 0.7) 0 6%, transparent 7%),
+    radial-gradient(circle at 84% 16%, rgba(255, 255, 255, 0.66) 0 8%, transparent 9%),
+    radial-gradient(circle at 22% 82%, rgba(187, 243, 215, 0.72) 0 10%, transparent 11%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 34%, var(--sky-bottom) 58%, #fff4c8 78%, #ffd2b7 100%);
+  background-attachment: fixed;
 }
 
 button,
@@ -33,9 +42,9 @@ input {
 }
 
 .app-shell {
-  max-width: 1440px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 28px;
 }
 
 .topbar {
@@ -43,7 +52,8 @@ input {
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
+  padding: 6px 4px;
 }
 
 .eyebrow {
@@ -51,7 +61,8 @@ input {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.75rem;
-  color: var(--muted);
+  color: #d45d32;
+  font-weight: 700;
 }
 
 h1,
@@ -61,8 +72,11 @@ p {
 }
 
 h1 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  line-height: 0.95;
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: #14314f;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.72);
 }
 
 h2 {
@@ -71,10 +85,11 @@ h2 {
 
 .mode-toggle {
   display: inline-flex;
-  padding: 6px;
+  padding: 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid var(--border);
+  box-shadow: 0 14px 32px rgba(29, 71, 117, 0.12);
 }
 
 .mode-button {
@@ -84,30 +99,45 @@ h2 {
   padding: 10px 16px;
   border-radius: 999px;
   cursor: pointer;
+  font-weight: 700;
 }
 
 .mode-button.active {
-  background: var(--text);
+  background: linear-gradient(135deg, var(--orange), var(--pink));
   color: #fff;
+  box-shadow: 0 12px 20px rgba(255, 79, 135, 0.22);
 }
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.85fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
 }
 
 .player-panel,
-.script-panel {
+.practice-panel {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 28px;
+  border-radius: 30px;
   box-shadow: var(--shadow);
   backdrop-filter: blur(16px);
 }
 
 .player-panel {
-  padding: 20px;
+  padding: 18px;
+  position: relative;
+}
+
+.player-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08)),
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.52), transparent 22%),
+    radial-gradient(circle at bottom left, rgba(255, 122, 69, 0.12), transparent 18%);
+  pointer-events: none;
 }
 
 .drop-zone {
@@ -115,11 +145,25 @@ h2 {
   justify-content: space-between;
   gap: 16px;
   align-items: center;
-  padding: 18px 20px;
+  padding: 16px 18px;
   border-radius: 22px;
-  border: 1px dashed rgba(92, 63, 43, 0.2);
-  background: rgba(255, 255, 255, 0.58);
-  margin-bottom: 18px;
+  border: 1px dashed rgba(20, 49, 79, 0.18);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 245, 229, 0.72));
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.drop-zone::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -46px;
+  top: -88px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 212, 94, 0.46), transparent 68%);
+  pointer-events: none;
 }
 
 .drop-zone.drag-over {
@@ -130,6 +174,7 @@ h2 {
 .drop-title {
   font-weight: 700;
   margin-bottom: 4px;
+  font-size: 1.05rem;
 }
 
 .drop-subtitle {
@@ -149,15 +194,18 @@ h2 {
   justify-content: center;
   padding: 12px 18px;
   border-radius: 999px;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--orange), #ff9d54);
   color: #fff;
   cursor: pointer;
   overflow: hidden;
+  font-weight: 700;
+  box-shadow: 0 14px 24px rgba(255, 122, 69, 0.24);
 }
 
 .file-picker.secondary {
-  background: #efe4d6;
+  background: linear-gradient(135deg, #fff8d2, #ffe59c);
   color: var(--text);
+  box-shadow: 0 12px 22px rgba(255, 212, 107, 0.2);
 }
 
 .file-picker input {
@@ -170,9 +218,26 @@ h2 {
 .video-frame {
   position: relative;
   aspect-ratio: 16 / 9;
-  border-radius: 24px;
+  border-radius: 26px;
   overflow: hidden;
-  background: #0f0a09;
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.12), transparent 48%),
+    linear-gradient(135deg, rgba(99, 199, 255, 0.26), transparent 30%),
+    #07131f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.video-frame:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.video-frame:fullscreen .subtitle-overlay {
+  bottom: 48px;
+  max-width: min(82vw, 1100px);
+  font-size: clamp(1.2rem, 2.2vw, 2rem);
 }
 
 video {
@@ -188,16 +253,17 @@ video {
   bottom: 28px;
   transform: translateX(-50%);
   max-width: min(90%, 900px);
-  padding: 10px 16px;
-  border-radius: 16px;
-  background: rgba(0, 0, 0, 0.68);
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(18, 16, 16, 0.74), rgba(40, 34, 34, 0.74));
   color: #fff;
   text-align: center;
-  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.42rem);
   line-height: 1.4;
   opacity: 0;
   transition: opacity 120ms ease;
   pointer-events: none;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
 }
 
 .subtitle-overlay.visible {
@@ -206,7 +272,10 @@ video {
 
 .control-bar,
 .status-bar,
-.panel-header {
+.practice-topbar,
+.teacher-panel-header,
+.teacher-add-row,
+.teacher-actions {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -214,7 +283,7 @@ video {
 }
 
 .control-bar {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .control-bar button,
@@ -223,12 +292,14 @@ video {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--panel-strong);
-  min-height: 44px;
+  min-height: 46px;
+  box-shadow: 0 10px 22px rgba(29, 71, 117, 0.1);
 }
 
 .control-bar button {
-  padding: 0 16px;
+  padding: 0 18px;
   cursor: pointer;
+  font-weight: 700;
 }
 
 .speed-picker,
@@ -245,100 +316,259 @@ video {
 }
 
 .status-bar {
-  margin-top: 16px;
+  margin-top: 14px;
   justify-content: space-between;
   color: var(--muted);
   font-size: 0.95rem;
 }
 
-.script-panel {
-  display: flex;
+.practice-panel {
+  display: none;
   flex-direction: column;
-  padding: 20px;
-  min-height: 0;
+  padding: 0;
+  justify-content: center;
+  position: relative;
 }
 
-.panel-header {
-  justify-content: space-between;
-  margin-bottom: 16px;
+body.practice-mode .layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-.panel-note {
-  max-width: 220px;
-  color: var(--muted);
+body.practice-mode .practice-panel {
+  display: flex;
+}
+
+body.practice-mode .topbar,
+body.practice-mode .drop-zone,
+body.practice-mode .control-bar,
+body.practice-mode .status-bar {
+  display: none;
+}
+
+body.practice-mode .app-shell {
+  max-width: none;
+  padding: 0;
+}
+
+body.practice-mode .player-panel,
+body.practice-mode .practice-panel {
+  min-height: 100vh;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  background: #0d1723;
+}
+
+body.practice-mode .player-panel {
+  padding: 0;
+}
+
+body.practice-mode .video-frame {
+  height: 100vh;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+body.practice-mode .practice-panel {
+  background:
+    radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.12), transparent 20%),
+    radial-gradient(circle at 16% 82%, rgba(99, 199, 255, 0.16), transparent 18%),
+    linear-gradient(180deg, #10233b 0%, #16395f 42%, #0e2742 100%);
+  color: #fff;
+}
+
+.practice-topbar {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 3;
+  justify-content: flex-end;
+}
+
+.practice-toggle,
+.teacher-add-row button,
+.student-chip,
+.student-chip-action {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  min-height: 42px;
+  padding: 0 16px;
+  font-weight: 700;
+  box-shadow: 0 12px 26px rgba(5, 11, 20, 0.18);
+  cursor: pointer;
+}
+
+.practice-toggle.active,
+.student-chip.active {
+  background: linear-gradient(135deg, var(--orange), var(--pink));
+  border-color: transparent;
+}
+
+.teacher-panel {
+  position: absolute;
+  top: 74px;
+  right: 18px;
+  z-index: 3;
+  width: min(360px, calc(100% - 36px));
+  padding: 18px;
+  border-radius: 28px;
+  background: rgba(8, 18, 31, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 22px 42px rgba(0, 0, 0, 0.24);
+  display: none;
+  backdrop-filter: blur(14px);
+}
+
+body.teacher-mode .teacher-panel {
+  display: block;
+}
+
+.teacher-panel-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.teacher-title {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.teacher-copy,
+.teacher-empty {
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.92rem;
 }
 
-.script-list {
+.teacher-add-row {
+  margin-bottom: 14px;
+}
+
+.teacher-add-row input {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 0 16px;
+}
+
+.teacher-add-row input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.student-list {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.student-chip {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-  overflow: auto;
-  padding-right: 4px;
+  padding-right: 8px;
 }
 
-.script-line,
-.empty-state {
-  border-radius: 18px;
-  border: 1px solid transparent;
-  padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.54);
+.student-chip-name {
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.script-line {
-  cursor: pointer;
-  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+.student-chip-action {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 0.75rem;
+  box-shadow: none;
 }
 
-.script-line:hover {
-  transform: translateY(-1px);
-  border-color: rgba(212, 95, 53, 0.28);
+.student-chip-action.danger {
+  background: rgba(255, 108, 122, 0.18);
+  border-color: rgba(255, 108, 122, 0.3);
 }
 
-.script-line.active {
-  background: rgba(212, 95, 53, 0.12);
-  border-color: rgba(212, 95, 53, 0.5);
+.student-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--student-color, #fff);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
 }
 
-.script-line.nearby {
-  background: rgba(255, 245, 236, 0.95);
+.practice-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 5vw;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.06), transparent 20%),
+    radial-gradient(circle at 12% 12%, rgba(99, 199, 255, 0.12), transparent 18%),
+    linear-gradient(180deg, rgba(9, 23, 38, 0.38), rgba(10, 23, 39, 0.14));
+  color: #fff;
+  position: relative;
+  transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
-.script-time {
-  display: block;
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
+.student-badge {
+  align-self: flex-start;
+  margin-bottom: 24px;
+  padding: 14px 22px;
+  border-radius: 20px;
+  background: var(--student-surface, rgba(255, 255, 255, 0.14));
+  color: var(--student-text, #fff);
+  border: 3px solid var(--student-accent, #fff);
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 8px;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
 }
 
-.script-text {
-  font-size: 1.02rem;
-  line-height: 1.45;
+.student-badge.hidden {
+  display: none;
+}
+
+.practice-line {
+  font-size: clamp(2.35rem, 4.2vw, 4.9rem);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   white-space: pre-wrap;
+  max-width: 12ch;
+  padding-left: 18px;
+  border-left: 8px solid var(--student-accent, rgba(255, 255, 255, 0.28));
+  color: #ffffff;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+  transition: border-color 180ms ease, text-shadow 180ms ease, opacity 180ms ease;
 }
 
-.watch-mode .script-panel {
-  opacity: 0.42;
+body.watch-mode .layout {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-body.watch-mode .script-panel {
-  opacity: 0.5;
+body.teacher-mode .practice-card {
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.05);
 }
 
-body.watch-mode .panel-note::after {
-  content: " Switch to Practice Mode to use it.";
+body.practice-mode .subtitle-overlay {
+  display: none;
 }
 
 @media (max-width: 1024px) {
+  body.practice-mode .layout,
   .layout {
     grid-template-columns: 1fr;
   }
 
-  .panel-note {
-    max-width: none;
-  }
 }
 
 @media (max-width: 720px) {
@@ -348,7 +578,6 @@ body.watch-mode .panel-note::after {
 
   .topbar,
   .drop-zone,
-  .panel-header,
   .status-bar {
     flex-direction: column;
     align-items: flex-start;
@@ -371,5 +600,24 @@ body.watch-mode .panel-note::after {
   .toggle {
     width: 100%;
     justify-content: center;
+  }
+
+  body.practice-mode .player-panel,
+  body.practice-mode .practice-panel,
+  body.practice-mode .video-frame {
+    min-height: auto;
+    height: auto;
+  }
+
+  .practice-topbar,
+  .teacher-panel {
+    position: static;
+    width: auto;
+    margin: 16px;
+  }
+
+  .practice-card {
+    min-height: 60vh;
+    padding-top: 24px;
   }
 }

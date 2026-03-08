@@ -14,7 +14,7 @@
           <h1>Shadow Player</h1>
         </div>
         <div class="mode-toggle" role="tablist" aria-label="Playback mode">
-          <button id="watchModeButton" class="mode-button active" type="button">Watch Mode</button>
+          <button id="watchModeButton" class="mode-button active" type="button">Movie Mode</button>
           <button id="practiceModeButton" class="mode-button" type="button">Practice Mode</button>
         </div>
       </header>
@@ -38,13 +38,13 @@
             </div>
           </div>
 
-          <div class="video-frame">
-            <video id="video" controls playsinline></video>
+          <div id="videoFrame" class="video-frame">
+            <video id="video" controls controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline></video>
             <div id="subtitleOverlay" class="subtitle-overlay"></div>
           </div>
 
           <div class="control-bar">
-            <button id="playPauseButton" type="button">Play</button>
+            <button id="playPauseButton" type="button">Play / Pause</button>
             <button id="replayLineButton" type="button">Replay Line</button>
             <button id="prevLineButton" type="button">Prev Line</button>
             <button id="nextLineButton" type="button">Next Line</button>
@@ -60,6 +60,7 @@
               <input id="overlayToggle" type="checkbox" checked />
               <span>Subtitle Overlay</span>
             </label>
+            <button id="fullscreenButton" type="button">Fullscreen</button>
           </div>
 
           <div class="status-bar">
@@ -68,18 +69,29 @@
           </div>
         </section>
 
-        <aside id="scriptPanel" class="script-panel practice-mode">
-          <div class="panel-header">
-            <div>
-              <p class="eyebrow">Script</p>
-              <h2>Shadowing Panel</h2>
-            </div>
-            <p class="panel-note">Current line stays centered while the movie keeps playing.</p>
+        <aside id="practicePanel" class="practice-panel">
+          <div class="practice-topbar">
+            <button id="practiceShadowButton" class="practice-toggle active" type="button">Movie Mode</button>
+            <button id="teacherModeButton" class="practice-toggle" type="button">Teacher Setup</button>
           </div>
-          <div id="scriptList" class="script-list" aria-live="polite">
-            <div class="empty-state">
-              <p>Load subtitles to view the synced script.</p>
+
+          <div id="teacherPanel" class="teacher-panel">
+            <div class="teacher-panel-header">
+              <p class="teacher-title">Teacher Setup</p>
+              <p class="teacher-copy">Add students, rename them, or remove them before rehearsal.</p>
             </div>
+            <div class="teacher-add-row">
+              <input id="studentNameInput" type="text" placeholder="Student name" maxlength="24" />
+              <button id="addStudentButton" type="button">Add Student</button>
+            </div>
+            <div id="studentList" class="student-list">
+              <p class="teacher-empty">No students yet.</p>
+            </div>
+          </div>
+
+          <div id="practiceCard" class="practice-card" aria-live="polite">
+            <div id="studentBadge" class="student-badge hidden">Unassigned</div>
+            <p id="practiceLine" class="practice-line">Load subtitles, switch to Practice Mode, and the current line will appear here.</p>
           </div>
         </aside>
       </main>
